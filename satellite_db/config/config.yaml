@@ -1,0 +1,33 @@
+# =============================================================
+# config.yaml  –  Configuración del sistema de imágenes satelitales
+# =============================================================
+
+database:
+  host: localhost
+  port: 5432
+  dbname: satellite_imagery
+  user: postgres
+  password: ""          # dejar vacío y pasar por variable de entorno PGPASSWORD
+  sslmode: prefer
+
+# Directorios raíz de las imágenes por fuente
+imagery:
+  sentinel1_dir:  /data/imagenes/sentinel1
+  sentinel2_dir:  /data/imagenes/sentinel2
+  perusat1_dir:   /data/imagenes/perusat1
+  drone_dir:      /data/imagenes/drone
+
+# Opciones de ingesta
+ingestion:
+  dry_run: false
+  default_project: ~          # null = sin proyecto
+  default_operator: ~         # null = usuario de SO
+  compute_checksum: false      # true = más lento pero verifica integridad
+  skip_existing: true          # no reingresar scene_ids ya existentes
+
+# Logging
+logging:
+  level: INFO                  # DEBUG | INFO | WARNING | ERROR
+  log_file: /var/log/satellite_ingestion.log
+  max_bytes: 10485760          # 10 MB
+  backup_count: 5

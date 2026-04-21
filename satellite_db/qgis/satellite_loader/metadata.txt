@@ -1,0 +1,18 @@
+[general]
+name=Satellite Imagery Loader
+qgisMinimumVersion=3.16
+description=Conecta a la base de datos PostGIS de imágenes satelitales, visualiza los footprints y carga la imagen al hacer doble clic.
+version=1.0.0
+author=CONIDA / Unidad de Teledetección
+email=teledeteccion@conida.gob.pe
+about=Plugin para gestionar y visualizar el catálogo de imágenes satelitales (Sentinel-1, Sentinel-2, PeruSAT-1, Drones) almacenadas en PostGIS. Permite buscar por fecha, fuente y área, visualizar los footprints como capa vectorial y cargar la imagen raster directamente en QGIS con doble clic.
+tracker=https://github.com/conida/satellite-imagery-qgis/issues
+repository=https://github.com/conida/satellite-imagery-qgis
+homepage=https://github.com/conida/satellite-imagery-qgis
+category=Plugins
+icon=icon.png
+experimental=False
+deprecated=False
+tags=satellite,imagery,postgis,sentinel,perusat,drone,remote sensing
+changelog=
+    1.0.0 - Versión inicial: conexión PostGIS, footprints, carga de imagen con doble clic
