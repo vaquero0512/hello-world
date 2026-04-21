@@ -1,0 +1,10 @@
+# External system dependency (not a Python package):
+#   ffmpeg + ffprobe  — video demuxing and KLV extraction
+#   Ubuntu/Debian:  sudo apt install ffmpeg
+#   macOS:          brew install ffmpeg
+#   Windows:        https://ffmpeg.org/download.html
+
+# Core processing uses only the Python standard library.
+
+# Optional — needed only for --map (interactive HTML output)
+folium>=0.14
