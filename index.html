@@ -1,18 +1,173 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-  <title>my-first-website</title>
-  <LINK href="styles.css" rel="stylesheet" type="text/css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palantir — Intelligence Platform</title>
+  <link href="styles.css" rel="stylesheet" type="text/css" />
 </head>
-
 <body>
 
-<img src="https://octodex.github.com/images/daftpunktocat-thomas.gif" id="octocat" alt="octocat-gif" />
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">&#9671;</span>
+      <span class="logo-text">PALANTIR</span>
+    </div>
+    <ul class="nav-links">
+      <li class="nav-item active" data-panel="overview">
+        <span class="nav-icon">&#9635;</span> Overview
+      </li>
+      <li class="nav-item" data-panel="intel">
+        <span class="nav-icon">&#9670;</span> Intel Feed
+      </li>
+      <li class="nav-item" data-panel="network">
+        <span class="nav-icon">&#9632;</span> Network
+      </li>
+      <li class="nav-item" data-panel="query">
+        <span class="nav-icon">&#9658;</span> Query
+      </li>
+    </ul>
+    <div class="sidebar-status">
+      <span class="status-dot pulse"></span>
+      <span class="status-text">SYSTEMS ONLINE</span>
+    </div>
+  </nav>
 
-<!-- Change this code here by copy and pasting your template on line 15 -->
-<p>Welcome to your first GitHub Pages website!</p>
+  <!-- Main -->
+  <main class="main">
 
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-label">INTELLIGENCE PLATFORM</span>
+        <span class="topbar-time" id="clock"></span>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search entities, events, connections..." />
+        <button id="searchBtn">&#9654; QUERY</button>
+      </div>
+      <div class="topbar-right">
+        <span class="badge green">SECURE</span>
+        <span class="badge blue">TS//SCI</span>
+      </div>
+    </header>
+
+    <!-- Overview Panel -->
+    <section class="panel-group" id="panel-overview">
+
+      <!-- KPI Row -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">ENTITIES TRACKED</div>
+          <div class="kpi-value" id="kpi-entities">0</div>
+          <div class="kpi-delta green">&#9650; +12 today</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ACTIVE ALERTS</div>
+          <div class="kpi-value red" id="kpi-alerts">0</div>
+          <div class="kpi-delta red">&#9650; +3 last hour</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">EVENTS / MIN</div>
+          <div class="kpi-value" id="kpi-events">0</div>
+          <div class="kpi-delta blue">&#9650; nominal</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">DATA SOURCES</div>
+          <div class="kpi-value" id="kpi-sources">0</div>
+          <div class="kpi-delta green">all online</div>
+        </div>
+      </div>
+
+      <!-- Charts + Feed Row -->
+      <div class="chart-row">
+
+        <!-- Activity Chart -->
+        <div class="card wide">
+          <div class="card-header">ACTIVITY STREAM <span class="live-tag">LIVE</span></div>
+          <canvas id="activityChart" height="140"></canvas>
+        </div>
+
+        <!-- Threat Level -->
+        <div class="card narrow">
+          <div class="card-header">THREAT LEVEL</div>
+          <div class="threat-ring-wrap">
+            <canvas id="threatGauge" width="160" height="160"></canvas>
+            <div class="threat-label">
+              <div class="threat-value" id="threatValue">MODERATE</div>
+              <div class="threat-score" id="threatScore">42%</div>
+            </div>
+          </div>
+          <div class="threat-levels">
+            <span class="tl green">LOW</span>
+            <span class="tl yellow active">MODERATE</span>
+            <span class="tl orange">HIGH</span>
+            <span class="tl red">CRITICAL</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Table + Log Row -->
+      <div class="chart-row">
+
+        <!-- Entity Table -->
+        <div class="card wide">
+          <div class="card-header">TOP ENTITIES</div>
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>ENTITY</th><th>TYPE</th><th>RISK</th><th>LAST SEEN</th></tr>
+            </thead>
+            <tbody id="entityTable"></tbody>
+          </table>
+        </div>
+
+        <!-- Live Log -->
+        <div class="card narrow">
+          <div class="card-header">EVENT LOG <span class="live-tag">LIVE</span></div>
+          <div class="log-feed" id="logFeed"></div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Intel Feed Panel -->
+    <section class="panel-group hidden" id="panel-intel">
+      <div class="card full">
+        <div class="card-header">INTELLIGENCE FEED</div>
+        <div class="intel-feed" id="intelFeed"></div>
+      </div>
+    </section>
+
+    <!-- Network Panel -->
+    <section class="panel-group hidden" id="panel-network">
+      <div class="card full">
+        <div class="card-header">ENTITY NETWORK GRAPH</div>
+        <canvas id="networkCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Query Panel -->
+    <section class="panel-group hidden" id="panel-query">
+      <div class="card full">
+        <div class="card-header">QUERY INTERFACE</div>
+        <div class="query-console">
+          <div class="query-input-row">
+            <span class="prompt">&gt;&gt;&gt;</span>
+            <input type="text" id="queryInput" placeholder="SELECT * FROM entities WHERE risk > 0.7 LIMIT 10" />
+            <button id="runQueryBtn">RUN</button>
+          </div>
+          <div class="query-results" id="queryResults">
+            <div class="query-placeholder">Enter a query above to search the graph...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="palantir.js"></script>
 </body>
 </html>
