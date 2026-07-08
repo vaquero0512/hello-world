@@ -1,3 +1,10 @@
+## GeoYOLO Dataset Builder
+
+This repository also hosts [`geoyolo_dataset_builder/`](geoyolo_dataset_builder/),
+a QGIS plugin that builds YOLO (YOLOv8/YOLO11/RT-DETR) training datasets
+directly from georeferenced imagery. See its
+[README](geoyolo_dataset_builder/README.md) for installation and usage.
+
 # Welcome to GitHub
 
 Welcome to GitHub—where millions of developers work together on software. Ready to get started? Let’s learn how this all works by building and publishing your first GitHub Pages website!

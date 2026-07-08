@@ -1,0 +1,20 @@
+[general]
+name=GeoYOLO Dataset Builder
+qgisMinimumVersion=3.22
+description=Crea datasets de entrenamiento YOLO (YOLOv8/YOLO11/RT-DETR) a partir de imagenes geoespaciales, manteniendo la trazabilidad geografica de cada etiqueta.
+version=0.1.0
+author=GeoYOLO
+email=geoyolo@example.com
+
+about=GeoYOLO Dataset Builder automatiza el flujo desde una imagen satelital o aerea georreferenciada hasta un dataset de deteccion de objetos en formato YOLO: generacion automatica de tiles, etiquetado manual con Bounding Box directamente sobre el lienzo de QGIS, deteccion asistida opcional (modelos YOLOv8/YOLO11 exportados a ONNX), control de calidad del dataset y exportacion final (images/labels por train-val-test + dataset.yaml + classes.txt).
+
+tracker=https://github.com/vaquero0512/hello-world/issues
+repository=https://github.com/vaquero0512/hello-world
+category=Vector
+
+experimental=True
+deprecated=False
+
+tags=yolo,dataset,deep learning,object detection,remote sensing,teledeteccion,training data,geoint
+
+homepage=https://github.com/vaquero0512/hello-world
